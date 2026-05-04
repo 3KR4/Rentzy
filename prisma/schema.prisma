@@ -1,0 +1,355 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+//////////////////////////////////////////////////////
+// ENUMS
+//////////////////////////////////////////////////////
+
+enum UserType {
+  USER
+  ADMIN
+  SUPERADMIN
+}
+
+enum Gender {
+  MALE
+  FEMALE
+}
+
+enum AdsStatus {
+  PENDING
+  ACTIVE
+  REJECTED
+}
+
+enum RentFrequency {
+  MINUTLY
+  HOURLY
+  DAILY
+  WEEKLY
+  MONTHLY
+  YEARLY
+}
+
+enum PeriodUnit {
+  MINUTE
+  HOUR
+  DAY
+  WEEK
+  MONTH
+  YEAR
+}
+
+enum AttributeType {
+  TEXT
+  NUMBER
+  SELECT
+  BOOLEAN
+}
+
+enum BookStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}
+
+//////////////////////////////////////////////////////
+// USERS
+//////////////////////////////////////////////////////
+
+model Users {
+  id                     Int       @id @default(autoincrement())
+  full_name              String
+  email                  String    @unique
+  phone                  String    @unique
+  password               String
+
+  birth_date             DateTime?
+  gender                 Gender?
+
+  subscription_ads_limit Int      @default(3)
+  active_ads_count       Int      @default(0)
+
+  last_otp_sent_at       DateTime?
+  verification_code      String?
+  verification_expiry    DateTime?
+
+  reset_password_code    String?
+  reset_password_expiry  DateTime?
+
+  language               String    @default("en")
+  theme                  String    @default("light")
+
+  permissions            Json?
+  user_type              UserType @default(USER)
+
+  created_at             DateTime  @default(now())
+
+  country_id             Int?
+  governorate_id         Int?
+  city_id                Int?
+
+  country                Countries?    @relation("UserCountry", fields: [country_id], references: [id])
+  governorate            Governorates? @relation("UserGovernorate", fields: [governorate_id], references: [id])
+  city                   Cities?       @relation("UserCity", fields: [city_id], references: [id])
+
+  ads                    Ads[]
+  bookings               Booking[] @relation("UserBookings")
+  ownedBookings          Booking[] @relation("Owner")
+  favorites              AdFavorite[]
+  refreshTokens          RefreshToken[]
+
+  @@index([country_id])
+  @@index([governorate_id])
+  @@index([city_id])
+}
+
+//////////////////////////////////////////////////////
+// AUTH
+//////////////////////////////////////////////////////
+
+model RefreshToken {
+  id        Int      @id @default(autoincrement())
+  token     String   @unique
+  userId    Int
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user      Users @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+//////////////////////////////////////////////////////
+// LOCATION
+//////////////////////////////////////////////////////
+
+model Countries {
+  id    Int   @id @default(autoincrement())
+  name  Json
+
+  users Users[] @relation("UserCountry")
+  ads   Ads[]
+
+  governorates Governorates[]
+}
+
+model Governorates {
+  id          Int   @id @default(autoincrement())
+  name        Json
+
+  country_id  Int
+  country     Countries @relation(fields: [country_id], references: [id])
+
+  users Users[] @relation("UserGovernorate")
+  ads   Ads[]
+
+  cities Cities[]
+
+  @@index([country_id])
+}
+
+model Cities {
+  id             Int   @id @default(autoincrement())
+  name           Json
+
+  governorate_id Int
+  governorate    Governorates @relation(fields: [governorate_id], references: [id])
+
+  users Users[] @relation("UserCity")
+  ads   Ads[]
+
+  @@index([governorate_id])
+}
+
+//////////////////////////////////////////////////////
+// CATEGORIES
+//////////////////////////////////////////////////////
+
+model Categories {
+  id        String @id @default(uuid())
+  slug      String @unique
+  name      Json
+
+  parent_id String?
+  parent    Categories? @relation("CategoryTree", fields: [parent_id], references: [id])
+  children  Categories[] @relation("CategoryTree")
+
+  attributes Attributes[]
+  ads        Ads[]
+
+  @@index([parent_id])
+}
+
+//////////////////////////////////////////////////////
+// ADS
+//////////////////////////////////////////////////////
+
+model Ads {
+  id String @id @default(uuid())
+
+  title       Json
+  description String @db.Text
+
+  status       AdsStatus @default(PENDING)
+  reject_reason String?
+
+  featured_priority Int @default(0)
+
+  rent_amount     Decimal?
+  rent_currency   String?
+  rent_frequency  RentFrequency?
+
+  deposit_amount  Decimal?
+
+  min_rent_period      Int?
+  min_rent_period_unit PeriodUnit?
+
+  available_from DateTime?
+  available_to   DateTime?
+
+  country_id     Int?
+  governorate_id Int?
+  city_id        Int?
+
+  country     Countries?    @relation(fields: [country_id], references: [id])
+  governorate Governorates? @relation(fields: [governorate_id], references: [id])
+  city        Cities?       @relation(fields: [city_id], references: [id])
+
+  tags            String[]
+  views_count     Int @default(0)
+  reach_count     Int @default(0)
+  favorites_count Int @default(0)
+
+  user_id     Int
+  user        Users @relation(fields: [user_id], references: [id])
+
+  category_id String
+  category    Categories @relation(fields: [category_id], references: [id])
+
+  attributes  AdAttributeValues[]
+  bookings    Booking[]
+  favorites   AdFavorite[]
+
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@index([status])
+  @@index([category_id])
+  @@index([user_id])
+  @@index([city_id])
+  @@index([governorate_id])
+  @@index([country_id])
+  @@index([featured_priority])
+  @@index([created_at])
+  @@index([rent_amount])
+}
+
+//////////////////////////////////////////////////////
+// ATTRIBUTES SYSTEM
+//////////////////////////////////////////////////////
+
+model Attributes {
+  id   String @id @default(uuid())
+  name Json
+  type AttributeType
+
+  category_id String
+  category    Categories @relation(fields: [category_id], references: [id])
+
+  options AttributeOptions[]
+  values  AdAttributeValues[]
+
+  @@index([category_id])
+}
+
+model AttributeOptions {
+  id String @id @default(uuid())
+
+  attribute_id String
+  attribute    Attributes @relation(fields: [attribute_id], references: [id])
+
+  value Json
+
+  values AdAttributeValues[]
+
+  @@index([attribute_id])
+}
+
+model AdAttributeValues {
+  id String @id @default(uuid())
+
+  ad_id String
+  ad    Ads @relation(fields: [ad_id], references: [id], onDelete: Cascade)
+
+  attribute_id String
+  attribute    Attributes @relation(fields: [attribute_id], references: [id])
+
+  text_value   String?
+  number_value Float?
+  boolean_value Boolean?
+
+  option_id String?
+  option    AttributeOptions? @relation(fields: [option_id], references: [id])
+
+  @@index([ad_id])
+  @@index([attribute_id])
+  @@index([option_id])
+}
+
+//////////////////////////////////////////////////////
+// BOOKINGS
+//////////////////////////////////////////////////////
+
+model Booking {
+  id String @id @default(uuid())
+
+  ad_id String
+  ad    Ads @relation(fields: [ad_id], references: [id])
+
+  owner_id Int
+  owner    Users @relation("Owner", fields: [owner_id], references: [id])
+
+  user_id Int
+  user    Users @relation("UserBookings", fields: [user_id], references: [id])
+
+  start_date DateTime
+  end_date   DateTime
+
+  total_price Decimal
+
+  status BookStatus @default(PENDING)
+
+  created_at DateTime @default(now())
+
+  @@index([ad_id])
+  @@index([user_id])
+}
+
+//////////////////////////////////////////////////////
+// FAVORITES
+//////////////////////////////////////////////////////
+
+model AdFavorite {
+  id String @id @default(uuid())
+
+  user_id Int
+  user    Users @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  ad_id String
+  ad    Ads @relation(fields: [ad_id], references: [id], onDelete: Cascade)
+
+  created_at DateTime @default(now())
+
+  @@unique([user_id, ad_id])
+
+  @@index([user_id])
+  @@index([ad_id])
+}
