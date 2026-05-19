@@ -88,7 +88,6 @@ async function main() {
       { slug: 'hedge-trimmers', name: { en: 'Hedge Trimmers', ar: 'مقصات تحوط' }, parent_id: gardeningTools.id },
       { slug: 'leaf-blowers', name: { en: 'Leaf Blowers', ar: 'منفاخات أوراق' }, parent_id: gardeningTools.id },
       { slug: 'chainsaws', name: { en: 'Chainsaws', ar: 'مناشير سلسلة' }, parent_id: gardeningTools.id },
-      { slug: 'pressure-washers-garden', name: { en: 'Pressure Washers', ar: 'غسالات ضغط' }, parent_id: gardeningTools.id },
       { slug: 'garden-tillers', name: { en: 'Garden Tillers', ar: 'محراثات حدائق' }, parent_id: gardeningTools.id },
     ],
   });
@@ -221,7 +220,7 @@ async function main() {
   });
   await prisma.categories.createMany({
     data: [
-      { slug: 'bouncy-castles', name: { en: 'Bouncy Castles', ar: 'قلاليب نفخ' }, parent_id: entertainment.id },
+      { slug: 'bouncy-castles', name: { en: 'Bouncy Castles', ar: ' نطاطات هوائية' }, parent_id: entertainment.id },
       { slug: 'photo-booths', name: { en: 'Photo Booths', ar: 'بوت تصوير' }, parent_id: entertainment.id },
       { slug: 'karaoke-machines', name: { en: 'Karaoke Machines', ar: 'آلات كاريوكي' }, parent_id: entertainment.id },
       { slug: 'entertainment-arcade-games', name: { en: 'Arcade Games', ar: 'ألعاب أركيد' }, parent_id: entertainment.id },
@@ -341,7 +340,7 @@ async function main() {
       { slug: 'camping-tents', name: { en: 'Tents', ar: 'خيم' }, parent_id: outdoorAdventure.id },
       { slug: 'sleeping-bags', name: { en: 'Sleeping Bags', ar: 'أكياس نوم' }, parent_id: outdoorAdventure.id },
       { slug: 'hiking-backpacks', name: { en: 'Backpacks', ar: 'حقائب ظهر' }, parent_id: outdoorAdventure.id },
-      { slug: 'beachbuggy', name: { en: 'Beachbuggy', ar: 'عربة شاطئ' }, parent_id: outdoorAdventure.id },
+      { slug: 'beachbuggy', name: { en: 'beach-buggies', ar: 'عربة شاطئ' }, parent_id: outdoorAdventure.id },
     ],
   });
 
@@ -352,7 +351,7 @@ async function main() {
     data: [
       { slug: 'kayaks', name: { en: 'Kayaks', ar: 'كياك' }, parent_id: waterSports.id },
       { slug: 'paddle-boards', name: { en: 'Paddle Boards', ar: 'ألواح تجديف' }, parent_id: waterSports.id },
-      { slug: 'surfboards', name: { en: 'Surfboards', ar: 'ألواح ركمجة' }, parent_id: waterSports.id },
+      { slug: 'surfboards', name: { en: 'Surfboards', ar: 'ألواح ركوب الأمواج ' }, parent_id: waterSports.id },
       { slug: 'diving-gear', name: { en: 'Diving Gear', ar: 'معدات غوص' }, parent_id: waterSports.id },
       { slug: 'jet-ski', name: { en: 'Jet Ski', ar: 'جت سكي' }, parent_id: waterSports.id },
       { slug: 'snorkeling-gear', name: { en: 'Snorkeling Gear', ar: 'معدات سنوركلينج' }, parent_id: waterSports.id },
@@ -400,7 +399,6 @@ async function main() {
       { slug: 'educational-toys', name: { en: 'Educational Toys', ar: 'ألعاب تعليمية' }, parent_id: toys.id },
       { slug: 'ride-ons', name: { en: 'Ride-ons', ar: 'عربات ركوب' }, parent_id: toys.id },
       { slug: 'playhouses', name: { en: 'Playhouses', ar: 'بيوت ألعاب' }, parent_id: toys.id },
-      { slug: 'kids-board-games', name: { en: 'Board Games', ar: 'ألعاب لوحية' }, parent_id: toys.id },
     ],
   });
 
@@ -453,7 +451,7 @@ async function main() {
   await prisma.categories.createMany({
     data: [
       { slug: 'kitchen-mixers', name: { en: 'Mixers', ar: 'خلاطات' }, parent_id: kitchenEquipment.id },
-      { slug: 'blenders', name: { en: 'Blenders', ar: 'كبه' }, parent_id: kitchenEquipment.id },
+      { slug: 'blenders', name: { en: 'Blenders', ar: 'خلاطات' }, parent_id: kitchenEquipment.id },
       { slug: 'home-coffee-machines', name: { en: 'Coffee Machines', ar: 'ماكينات قهوة' }, parent_id: kitchenEquipment.id },
       { slug: 'cookware-sets', name: { en: 'Cookware Sets', ar: 'طقم طبخ' }, parent_id: kitchenEquipment.id },
       { slug: 'home-barbecuing', name: { en: 'Barbecuing Equipment', ar: 'معدات شواء' }, parent_id: kitchenEquipment.id },
@@ -467,7 +465,7 @@ async function main() {
     data: [
       { slug: 'home-rugs', name: { en: 'Rugs', ar: 'سجاد' }, parent_id: homeDecor.id },
       { slug: 'home-mirrors', name: { en: 'Mirrors', ar: 'مرايات' }, parent_id: homeDecor.id },
-      { slug: 'lamps', name: { en: 'Lamps', ar: 'لمبات' }, parent_id: homeDecor.id },
+      { slug: 'lamps', name: { en: 'Lamps', ar: 'مصابيح' }, parent_id: homeDecor.id },
       { slug: 'art-pieces', name: { en: 'Art Pieces', ar: 'قطع فنية' }, parent_id: homeDecor.id },
     ],
   });
@@ -623,7 +621,6 @@ async function main() {
     data: [
       { slug: 'dvds', name: { en: 'DVDs', ar: 'دي في دي' }, parent_id: media.id },
       { slug: 'blu-rays', name: { en: 'Blu-rays', ar: 'بلو راي' }, parent_id: media.id },
-      { slug: 'media-board-games', name: { en: 'Board Games', ar: 'ألعاب لوحية' }, parent_id: media.id },
     ],
   });
 
