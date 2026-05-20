@@ -3,7 +3,7 @@
 const { exec } = require('child_process');
 const util = require('util');
 const execPromise = util.promisify(exec);
- 
+
 async function runAllSeeders() {
 
   try {
@@ -27,6 +27,5 @@ async function runAllSeeders() {
   }
 
 }
- 
+
 runAllSeeders();
- 

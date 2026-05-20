@@ -47,10 +47,10 @@ async function main() {
       { slug: 'appliance-repair', name: { en: 'Appliance Repair', ar: 'إصلاح الأجهزة' }, parent_id: repairsMaintenance.id },
       { slug: 'furniture-assembly', name: { en: 'Furniture Assembly', ar: 'تجميع الأثاث' }, parent_id: repairsMaintenance.id },
       { slug: 'tv-mounting', name: { en: 'TV Mounting', ar: 'تركيب التلفزيون' }, parent_id: repairsMaintenance.id },
-      { slug: 'locksmith', name: { en: 'Locksmith', ar: 'سمسار الأقفال' }, parent_id: repairsMaintenance.id },
+      { slug: 'locksmith', name: { en: 'Locksmith', ar: 'خدمات الأقفال ' }, parent_id: repairsMaintenance.id },
       { slug: 'glass-repair', name: { en: 'Glass Repair', ar: 'إصلاح الزجاج' }, parent_id: repairsMaintenance.id },
       { slug: 'door-repair', name: { en: 'Door Repair', ar: 'إصلاح الأبواب' }, parent_id: repairsMaintenance.id },
-      { slug: 'garage-repair', name: { en: 'Garage Repair', ar: 'إصلاح المرآب' }, parent_id: repairsMaintenance.id },
+      { slug: 'garage-repair', name: { en: 'Garage Repair', ar: ' إصلاح أبواب الجراج' }, parent_id: repairsMaintenance.id },
     ],
   });
 
@@ -67,7 +67,7 @@ async function main() {
       { slug: 'drain-cleaning', name: { en: 'Drain Cleaning', ar: 'تنظيف المجاري' }, parent_id: plumbing.id },
       { slug: 'pipe-installation', name: { en: 'Pipe Installation', ar: 'تركيب الأنابيب' }, parent_id: plumbing.id },
       { slug: 'water-heater-repair', name: { en: 'Water Heater Repair', ar: 'إصلاح سخان الماء' }, parent_id: plumbing.id },
-      { slug: 'bathroom-installation', name: { en: 'Bathroom Installation', ar: 'تركيب الحمامات' }, parent_id: plumbing.id },
+      { slug: 'bathroom-installation', name: { en: 'Bathroom Installation', ar: 'تركيب تجهيزات الحمام ' }, parent_id: plumbing.id },
     ],
   });
 
@@ -122,7 +122,7 @@ async function main() {
       { slug: 'tree-trimming', name: { en: 'Tree Trimming', ar: 'تقليم الأشجار' }, parent_id: outdoorServices.id },
       { slug: 'pest-control', name: { en: 'Pest Control', ar: 'مكافحة الآفات' }, parent_id: outdoorServices.id },
       { slug: 'pool-cleaning', name: { en: 'Pool Cleaning', ar: 'تنظيف المسابح' }, parent_id: outdoorServices.id },
-      { slug: 'pressure-washing', name: { en: 'Pressure Washing', ar: 'الغسيل بالضغط' }, parent_id: outdoorServices.id },
+      { slug: 'pressure-washing', name: { en: 'Pressure Washing', ar: 'التنظيف بالضغط ' }, parent_id: outdoorServices.id },
     ],
   });
 
@@ -135,8 +135,8 @@ async function main() {
   });
   await prisma.categories.createMany({
     data: [
-      { slug: 'movers', name: { en: 'Movers', ar: 'شركات النقل' }, parent_id: movingStorage.id },
-      { slug: 'packers', name: { en: 'Packers', ar: 'التغليف' }, parent_id: movingStorage.id },
+      { slug: 'movers', name: { en: 'Movers', ar: 'خدمات نقل' }, parent_id: movingStorage.id },
+      { slug: 'packers', name: { en: 'Packers', ar: 'خدمات التغليف' }, parent_id: movingStorage.id },
       { slug: 'furniture-movers', name: { en: 'Furniture Movers', ar: 'نقل الأثاث' }, parent_id: movingStorage.id },
       { slug: 'storage-assistance', name: { en: 'Storage Assistance', ar: 'مساعدة التخزين' }, parent_id: movingStorage.id },
       { slug: 'junk-removal', name: { en: 'Junk Removal', ar: 'إزالة القمامة' }, parent_id: movingStorage.id },
