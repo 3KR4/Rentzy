@@ -1,15 +1,22 @@
+
 {
-  "name": "backend",
+  "name": "rentzy-backend",
   "version": "1.0.0",
-  "description": "",
+  "description": "Rentzy rental marketplace API",
   "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "nodemon server.js",
-    "start": "node server.js"
+    "start": "node server.js",
+    "db:migrate": "npx prisma migrate dev",
+    "db:push": "npx prisma db push",
+    "db:studio": "npx prisma studio",
+    "db:generate": "npx prisma generate",
+    "db:seed": "node prisma/seed.js",
+    "db:seed:services": "node prisma/seed-services.js",
+    "db:seed:all": "node prisma/seed-all.js"
   },
   "prisma": {
-    "seed": "node prisma/seed.js"
+    "seed": "node prisma/seed-all.js"
   },
   "keywords": [],
   "author": "",
